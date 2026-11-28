@@ -1,0 +1,12 @@
+.DS_Store
+**/.ipynb_checkpoints/
+**/__pycache__/
+
+# Dataset asli disimpan secara lokal; petunjuk sumber tetap dilacak.
+dataset/*
+!dataset/README.md
+InaTRC*.zip
+
+# Cache, model, dan hasil yang dibuat notebook.
+**/hasil_eksperimen/
+**/inatrc_final_workspace/
