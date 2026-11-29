@@ -1,36 +1,44 @@
 # Klasifikasi Golongan Kendaraan Jalan Tol Indonesia
 
-Proyek Pengolahan Citra Digital Kelompok 5 untuk mengklasifikasikan kendaraan jalan tol Golongan I–V dari citra CCTV InaTRC. Klasifikasi dilakukan pada *region of interest* (ROI) kendaraan yang diperoleh dari anotasi *bounding box*; deteksi kendaraan dari frame utuh tidak termasuk dalam eksperimen.
+Final project Pengolahan Citra Digital (PCD), Kelompok 5, S-1 Ilmu Komputer UGM.
 
-## Isi repositori
+Proyek ini membandingkan beberapa metode pengolahan citra dan machine learning klasik untuk mengklasifikasikan kendaraan Golongan I–V dari citra CCTV InaTRC. Citra kendaraan diambil dari anotasi bounding box, sehingga eksperimen berfokus pada klasifikasi ROI, bukan deteksi kendaraan.
 
-| Folder | Isi |
-|---|---|
-| `proposal/` | Proposal penelitian. |
-| `dataset/` | Petunjuk sumber dan penempatan dataset InaTRC. Berkas citra dan arsip dataset tidak disimpan di Git. |
-| `notebook/` | Notebook baseline dan notebook eksperimen akhir yang dapat dilanjutkan setelah terhenti. |
-| `report/` | Tempat laporan akhir. |
-| `presentation/` | Tempat bahan presentasi. |
+## Berkas proyek
 
-Nama berkas proposal dan notebook dipertahankan seperti aslinya.
+- [Proposal](proposal/Proposal%20Final%20Project.pdf)
+- [Notebook baseline](notebook/Toll%20Vehicle%20Clf_Baseline.ipynb)
+- [Notebook eksperimen final](notebook/Klasifikasi_Golongan_Kendaraan_InaTRC_FinalPipeline.ipynb)
+- [Laporan akhir](report/)
+- [Dataset](dataset/README.md)
 
-## Dataset
+## Hasil eksperimen
 
-Dataset utama adalah [InaTRC: Indonesia Toll Road Vehicle Classification Dataset](https://data.mendeley.com/datasets/kddgphck3b/1), versi 1, DOI [10.17632/kddgphck3b.1](https://doi.org/10.17632/kddgphck3b.1). Dataset menyediakan citra CCTV dan anotasi kendaraan dalam format YOLO. Lihat `dataset/README.md` untuk penempatannya.
+Kami menguji 12 konfigurasi menggunakan 3-fold grouped cross-validation. Setelah deduplikasi dan pembersihan batas subset, terdapat 26.980 ROI untuk development dan 6.750 ROI untuk holdout.
 
-## Notebook
+Konfigurasi dengan Macro-F1 OOF tertinggi adalah HOG lanskap + LBP dengan LightGBM berbobot kelas.
 
-- `notebook/Toll Vehicle Clf_Baseline.ipynb`: pipeline HOG dan LightGBM pada pembagian data berkelompok.
-- `notebook/Klasifikasi_Golongan_Kendaraan_InaTRC_Resumable.ipynb`: perbandingan 12 konfigurasi fitur dan model dengan tiga fold validasi berkelompok, diikuti pengujian holdout. Notebook ini menyimpan fitur dan hasil tiap fold agar eksekusi dapat dilanjutkan.
+| Metrik | Skor |
+| --- | ---: |
+| Macro-F1 OOF | 0,6258 |
+| Macro-F1 holdout | 0,5963 |
+| Balanced accuracy holdout | 0,5669 |
+| Akurasi holdout | 0,8637 |
 
-Untuk menjalankan notebook eksperimen, unduh dataset terlebih dahulu dan isi variabel `DATA_PATH` dengan lokasi folder dataset atau ZIP jika pencarian otomatis tidak menemukannya. Jalankan notebook dari awal secara berurutan. Hasil otomatis disimpan di `hasil_eksperimen/` dan tidak dilacak oleh Git.
+Golongan IV dan V masih sulit dikenali. Recall pada holdout masing-masing sebesar 0,3165 dan 0,1754. Skor notebook baseline tidak dibandingkan langsung karena pembagian datanya berbeda.
 
-Pada hasil eksekusi yang tersimpan dalam notebook eksperimen, HOG + LBP memperoleh Macro-F1 validasi 0,6258 dan Macro-F1 holdout 0,5963. Hasil tersebut berasal dari pembagian data notebook eksperimen dan tidak dapat dibandingkan langsung dengan skor holdout notebook baseline yang memakai pembagian berbeda.
+## Menjalankan notebook
+
+Unduh [InaTRC versi 1](https://doi.org/10.17632/kddgphck3b.1) dan ikuti petunjuk di folder [dataset](dataset/README.md). Buka notebook eksperimen final, atur `DATA_PATH` ke folder atau ZIP dataset jika diperlukan, lalu jalankan cell secara berurutan.
+
+Notebook menggunakan OpenCV, NumPy, pandas, scikit-image, scikit-learn, LightGBM, matplotlib, joblib, threadpoolctl, dan tqdm. Gunakan lingkungan Linux/WSL atau notebook Linux karena kode menggunakan modul `resource`.
+
+Fitur, model, dan checkpoint disimpan di `hasil_eksperimen/`. Gunakan direktori hasil yang baru apabila dataset atau konfigurasi eksperimen berubah.
 
 ## Anggota kelompok
 
 | Nama | NIM |
-|---|---|
+| --- | --- |
 | Gradien Ridholumintu | 25/555306/PA/23271 |
 | Eugenia Elvira Inamorata | 25/557119/PA/23404 |
 | Muhammad Fathan Romiza | 25/560518/PA/23623 |
